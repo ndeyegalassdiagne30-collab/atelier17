@@ -1,0 +1,28 @@
+# =============================================================
+# public/.htaccess
+#
+# 1. Rouvre l'accès HTTP : le .htaccess de la racine ferme tout le
+#    projet, public/ est le SEUL dossier qui doit être servi.
+#
+# 2. Réécriture d'URL : sans elle, Apache cherche un fichier physique
+#    nommé « about » ou « books », ne le trouve pas et renvoie son
+#    propre 404 — la requête n'atteint JAMAIS public/index.php.
+#    Règle : si l'URL ne correspond ni à un fichier existant (-f) ni à
+#    un dossier existant (-d), on la réécrit vers index.php.
+#    C'est exactement ce que fait le .htaccess de Laravel.
+# =============================================================
+
+Require all granted
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Ne pas réécrire les fichiers réels (css/style.css, images, ...)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Tout le reste part vers le front-controller
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+Options -Indexes

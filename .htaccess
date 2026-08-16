@@ -1,0 +1,19 @@
+# =============================================================
+# .htaccess (racine du projet)
+#
+# En production, le document root d'Apache pointe sur public/ et
+# ce fichier ne sert à rien. Mais en local (XAMPP/WAMP), le projet
+# est posé dans htdocs : TOUT le dossier devient alors accessible au
+# navigateur, y compris .env (identifiants BDD !), app/, core/ et
+# routes/ — l'inverse de ce que décrit la section 7 du README.
+#
+# On ferme donc tout par défaut ; seul public/ rouvre l'accès
+# (voir public/.htaccess : « Require all granted »).
+#
+# URL de l'application : http://localhost/<projet>/public/
+# =============================================================
+
+Require all denied
+
+# Pas de listing de dossier
+Options -Indexes
